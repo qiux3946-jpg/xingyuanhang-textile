@@ -1,23 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.xyhyarn.com/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/"/>
   </url>
   <url>
     <loc>https://www.xyhyarn.com/products.html</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/products.html"/>
   </url>
   <url>
-    <loc>https://www.xyhyarn.com/about.html</loc>
+    <loc>https://www.xyhyarn.com/products/cotton-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/products/polyester-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/products/blend-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/products/slub-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/products/colored-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/products/core-spun-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/guides/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/guides/how-to-choose-cotton-yarn-count.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.xyhyarn.com/guides/slub-yarn-customization-guide.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/guides/core-spun-yarn-selection-guide.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/guides/cvc-vs-tc-blend-yarn.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/guides/guangdong-yarn-spot-supply.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/about.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/about.html"/>
+  </url>
+  <url>
     <loc>https://www.xyhyarn.com/contact.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/en/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/"/>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/en/products.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/products.html"/>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/en/about.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.xyhyarn.com/en/contact.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xyhyarn.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xyhyarn.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xyhyarn.com/contact.html"/>
   </url>
 </urlset>

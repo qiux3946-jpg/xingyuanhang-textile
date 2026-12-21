@@ -33,16 +33,35 @@ GitHub Pages 只能托管静态文件。Next.js 类模板需要构建产物或 V
 
 ```
 yunsha-textile/
-├── index.html          # 首页（Hero、产品、优势、工厂实力、流程、应用、CTA）
+├── index.html          # 首页（Hero、产品、采购指南、优势、工厂实力、流程、应用、CTA）
 ├── products.html       # 产品中心（分类筛选 + 6 大系列规格表 + 定制流程）
 ├── about.html          # 关于我们（公司简介、数据、发展历程、质检、认证、理念）
 ├── contact.html        # 联系我们（联系方式卡片、在线询盘表单、FAQ）
-├── 404.html            # 自定义 404 页
+├── 404.html            # 自定义 404 页（唯一使用根路径 / 的页面）
 ├── .nojekyll           # 告诉 GitHub Pages 不要用 Jekyll 处理（隐藏文件）
 ├── robots.txt          # 搜索引擎抓取规则
-├── sitemap.xml         # 网站地图
+├── sitemap.xml         # 网站地图（含 lastmod 与 hreflang 互标）
+├── products/           # 6 个产品系列独立落地页（规格表 + 选型建议 + FAQ + 询盘）
+│   ├── cotton-yarn.html      # 纯棉纱 C21S–C60S
+│   ├── polyester-yarn.html   # 涤纶纱 T21S–T45S
+│   ├── blend-yarn.html       # 涤棉混纺纱 TC / CVC
+│   ├── slub-yarn.html        # 竹节纱 6S–32S
+│   ├── colored-yarn.html     # 色纺纱 16S–40S
+│   └── core-spun-yarn.html   # 氨纶包芯纱 16S–40S
+├── guides/             # 纱线采购指南栏目（1 个栏目页 + 5 篇长尾文章）
+│   ├── index.html
+│   ├── how-to-choose-cotton-yarn-count.html   # 纯棉纱支数怎么选
+│   ├── slub-yarn-customization-guide.html     # 竹节纱定制指南
+│   ├── core-spun-yarn-selection-guide.html    # 氨纶包芯纱怎么选
+│   ├── cvc-vs-tc-blend-yarn.html              # TC 与 CVC 的区别
+│   └── guangdong-yarn-spot-supply.html        # 广东纱线现货采购指南
+├── en/                 # 英文站（与中文页 hreflang 互标）
+│   ├── index.html      # China Yarn Supplier
+│   ├── products.html   # Yarn Products（6 大系列英文规格）
+│   ├── about.html      # About Us
+│   └── contact.html    # Contact + 英文询盘表单 + FAQ
 ├── css/style.css       # 全站样式（配色变量集中在 :root，改色只改这里）
-├── js/main.js          # 交互脚本（菜单、动画、筛选、手风琴、复制、询盘表单）
+├── js/main.js          # 交互脚本（菜单、动画、筛选、手风琴、复制、中英文询盘表单）
 └── assets/
     ├── favicon.svg     # 站点图标 + 导航 Logo
     └── img/            # 9 张配图（已压缩，均为本地文件，无外链）
@@ -56,6 +75,19 @@ yunsha-textile/
         ├── about-factory.jpg     # 仓储/工厂实力
         └── about-lab.jpg         # 质检实验室
 ```
+
+### 路径规则（改页面时务必注意）
+
+- 根目录页面（`index.html` 等）：资源写 `assets/...`、`css/style.css`，站内链接写 `products.html`、`guides/index.html`。
+- 子目录页面（`products/*.html`、`guides/*.html`）：资源写 `../assets/...`，返回首页写 `../index.html`，产品链接写 `../products/xxx.html`。
+- 英文页（`en/*.html`）：资源写 `../assets/...`，站内链接写 `index.html`、`products.html`，切回中文写 `../index.html`。
+- 只有 `404.html` 使用 `/` 开头的根路径（GitHub Pages 会在任意层级的错误地址上返回它）。
+
+### SEO 结构说明
+
+- 每个页面都有：唯一 `title` / `description`、`canonical`、`hreflang`（中文页 ↔ 英文页 ↔ x-default）、Open Graph 与 Twitter Card（绝对地址）。
+- 结构化数据（JSON-LD）：全站 `Organization` + `WebSite`，首页/产品页 `ItemList`，6 个产品页 `Product`，5 篇指南 `Article`，联系页与产品/指南页 `FAQPage`，各页 `BreadcrumbList`。
+- 新增文章后请同步：`sitemap.xml` 增加一条 `<url>`（带 `lastmod`），并在 `guides/index.html` 增加卡片、在相关文章底部加入延伸阅读链接。
 
 ---
 
@@ -118,13 +150,13 @@ git push -u origin main
 
 | 内容 | 位置 | 说明 |
 | --- | --- | --- |
-| 示例经营数据：20 年+、100,000 锭、35,000 吨、30 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html` | 按公司真实规模修改，或删除对应数字块 |
+| 示例经营数据：20 年+、100,000 锭、35,000 吨、30 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html`、`en/index.html`、`en/about.html`、`en/contact.html` | 按公司真实规模修改，或删除对应数字块 |
 | 发展历程（2005 / 2012 / 2018 / 2022 / 2025） | `about.html` | 改为真实年份与事件 |
 | 资质认证（ISO 9001、OEKO-TEX、GRS、GOTS、BSCI） | `index.html` 认证条、`about.html` 认证区 | **没有的认证请务必删除**，虚假认证有合规风险 |
-| 产品规格（支数、配比、包装、起订量、交期） | `products.html`、`contact.html` FAQ | 按实际供货能力核对 |
+| 产品规格（支数、配比、包装、起订量、交期） | `products.html`、`products/*.html`、`guides/*.html`、`contact.html` FAQ、`en/*.html` | 按实际供货能力逐项核对，特别是各产品页规格表、MOQ（如 3 吨起订）、交期（如 15–30 天）与指南中的参数建议 |
 | 邮箱 `sales@xingyuanhang.com` | 所有 html 文件 + `js/main.js` 顶部 `CONFIG.email` | 替换为真实邮箱（建议全局搜索替换） |
-| 地址「广东省深圳市」 | 各页页脚 + `contact.html` | 补充详细办公/仓库地址 |
-| 域名 `https://your-domain.com` | `robots.txt`、`sitemap.xml` | 替换为实际访问域名 |
+| 地址「广东省深圳市」 | 各页页脚 + `contact.html` + `en/contact.html` | 补充详细办公/仓库地址 |
+| 域名 `https://www.xyhyarn.com` | `robots.txt`、`sitemap.xml`、各页 `canonical` / `hreflang` / `og:url` / `og:image` / JSON-LD | 已按 `www.xyhyarn.com` 写好；如更换域名需全局替换 |
 | 图片 | `assets/img/` | 建议替换为真实工厂/产品照片（保持文件名不变即可，或同步改 html 引用） |
 
 > 联系方式（微信 `18837628378`、WhatsApp `+86 18837628378`）已全站打通：顶部栏、首屏按钮、悬浮联系条、移动端底栏、联系页卡片、页脚、询盘表单。
@@ -134,7 +166,7 @@ git push -u origin main
 
 ## 六、常见坑与排查
 
-1. **路径必须以相对路径写**：项目仓库会部署在 `用户名.github.io/仓库名/` 子路径下，写 `/css/style.css` 会 404。本站已全部使用相对路径，替换图片时请保持同样写法。
+1. **路径必须以相对路径写**：项目仓库会部署在 `用户名.github.io/仓库名/` 子路径下，写 `/css/style.css` 会 404。除 `404.html` 外，本站已全部使用相对路径（子目录页面用 `../`），替换图片或新增页面时请保持同样写法。
 2. **文件名区分大小写**：GitHub Pages 区分大小写，图片名统一小写 + 短横线。
 3. **`index.html` 必须在仓库根目录**（或 Pages 设置里选择对应目录）。
 4. **更新后不生效**：Pages 发布有 1–2 分钟延迟；浏览器用 `Ctrl + F5` 强刷；在仓库 **Actions** 里查看 `pages build and deployment` 是否成功。
@@ -149,11 +181,12 @@ git push -u origin main
 
 ## 七、后续可扩展方向
 
-- **英文版**：复制一份页面改为 `en/` 目录（或 `index-en.html`），导航加语言切换；外贸询盘转化会更好。
-- **更多产品页**：每个系列拆独立详情页，利于 SEO 长尾词。
-- **接入统计**：百度统计 / Google Analytics / Cloudflare Web Analytics（纯前端一段脚本）。
-- **在线客服**：接入 WhatsApp 悬浮按钮已具备；也可加 Tawk.to 等免费在线聊天组件。
-- **真实询盘收集**：Formspree / Web3Forms / 企业微信机器人 Webhook。
+- **英文产品落地页**：目前英文站 6 个系列集中在 `en/products.html`（锚点定位），后续可为重点系列单独拆 `en/products/xxx.html`，并补上英文指南文章。
+- **更多采购指南**：按「一个长尾问题一篇文章」持续更新（如色纺纱对色、涤纶纱大化中化区别、气流纺与环锭纺区别），每篇都要有目录、表格、FAQ 与询盘入口。
+- **接入统计**：百度统计 / Google Analytics / Cloudflare Web Analytics（纯前端一段脚本）；上线后在百度搜索资源平台、Google Search Console、Bing Webmaster Tools 提交 `sitemap.xml`。
+- **在线客服**：WhatsApp 悬浮按钮已具备；也可加 Tawk.to 等免费在线聊天组件。
+- **真实询盘收集**：Formspree / Web3Forms / 企业微信机器人 Webhook；当前静态表单为「生成询盘文本 → WhatsApp / 邮件发送」。
+- **真实案例与资质**：补充真实工厂照片、出货案例、检测报告（可显著提升 E-E-A-T 与转化率）。
 
 ---
 

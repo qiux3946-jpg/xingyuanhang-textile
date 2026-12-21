@@ -7,6 +7,9 @@
 (function () {
   'use strict';
 
+  /* ---------- 语言检测：<html lang="en"> 的英文页使用英文提示与询盘文案 ---------- */
+  var IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+
   /* ---------- 全局配置：改联系方式只改这里（页面文字同步替换） ---------- */
   var CONFIG = {
     wechat: '18837628378',
@@ -42,8 +45,8 @@
     return ok;
   }
   function copyText(text, okMsg) {
-    var done = function () { showToast(okMsg || '已复制到剪贴板'); };
-    var fail = function () { showToast('复制失败，请手动复制：' + text); };
+    var done = function () { showToast(okMsg || (IS_EN ? 'Copied to clipboard' : '已复制到剪贴板')); };
+    var fail = function () { showToast((IS_EN ? 'Copy failed, please copy manually: ' : '复制失败，请手动复制：') + text); };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, function () {
         fallbackCopy(text) ? done() : fail();
@@ -110,7 +113,7 @@
     if (!btn) return;
     var text = btn.getAttribute('data-copy') || btn.getAttribute('data-copy-text') || '';
     if (!text) return;
-    copyText(text, btn.getAttribute('data-copy-msg') || '已复制到剪贴板');
+    copyText(text, btn.getAttribute('data-copy-msg') || (IS_EN ? 'Copied to clipboard' : '已复制到剪贴板'));
   });
 
   /* ---------- 导航滚动状态 + 回到顶部按钮 ---------- */
@@ -230,12 +233,21 @@
       var name = val('name');
       var company = val('company') || '—';
       var contact = val('contact');
-      var category = val('category') || '未指定';
+      var category = val('category') || (IS_EN ? 'Not specified' : '未指定');
       var quantity = val('quantity') || '—';
       var usage = val('usage') || '—';
       var message = val('message');
 
-      var lines = [
+      var lines = IS_EN ? [
+        '[Yarn Inquiry]',
+        'Name: ' + name,
+        'Company: ' + company,
+        'Contact: ' + contact,
+        'Product Category: ' + category,
+        'Quantity: ' + quantity,
+        'Application: ' + usage,
+        'Requirements: ' + message
+      ] : [
         '【纱线询盘】',
         '姓名：' + name,
         '公司：' + company,
@@ -246,11 +258,14 @@
         '需求说明：' + message
       ];
       var text = lines.join('\n');
+      var subject = IS_EN
+        ? 'Yarn Inquiry - ' + name + ' - ' + category
+        : '纱线询盘 - ' + name + ' - ' + category;
 
       resultText.textContent = text;
       resultWa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text);
       resultMail.href = 'mailto:' + CONFIG.email +
-        '?subject=' + encodeURIComponent('纱线询盘 - ' + name + ' - ' + category) +
+        '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(text);
       resultCopy.setAttribute('data-copy-text', text);
       resultBox.hidden = false;
