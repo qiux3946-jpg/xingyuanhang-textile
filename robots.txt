@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qiux3946-jpg.github.io/xingyuanhang-textile/sitemap.xml
+Sitemap: https://www.xyhyarn.com/sitemap.xml
