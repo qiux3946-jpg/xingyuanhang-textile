@@ -2,6 +2,8 @@
 
 深圳幸远航贸易有限公司的纺织纱线独立站。纯静态多页站点，**零依赖、零构建**，上传到 GitHub 仓库即可通过 GitHub Pages 免费发布。
 
+- **线上地址**：<https://qiux3946-jpg.github.io/xingyuanhang-textile/>
+- **GitHub 仓库**：<https://github.com/qiux3946-jpg/xingyuanhang-textile>
 - 品牌：幸远航纺织 / Xingyuanhang Textile
 - 公司全称：深圳幸远航贸易有限公司
 - 微信：18837628378　｜　WhatsApp：+86 18837628378
