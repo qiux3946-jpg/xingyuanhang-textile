@@ -65,19 +65,20 @@ yunsha-textile/
 ├── css/style.css       # 全站样式（配色变量集中在 :root，改色只改这里）
 ├── js/
 │   ├── main.js         # 交互脚本（菜单、动画、筛选、手风琴、复制、微信弹层、中英文询盘表单）
-│   ├── yarn3d.js       # 3D 纱筒展示器（three.js 场景、程序化纱线纹理、拖动/惯性/键盘/懒加载/降级）
+│   ├── yarn3d.js       # 3D 纱筒展示器（three.js 场景、真实照片贴图 + 程序化回退、拖动/惯性/键盘/懒加载/降级）
 │   └── three.min.js    # three.js r128（本地内置，约 603KB，仅 3D 页面加载）
 └── assets/
     ├── favicon.svg     # 站点图标 + 导航 Logo
     └── img/            # 全部本地配图（已压缩，无外链）
         ├── hero-factory.jpg      # 首屏大图
-        ├── product-blend.jpg     # 涤棉混纺纱（3D 海报/回退图）
+        ├── product-blend.jpg     # 涤棉混纺纱（单筒实拍风照片：3D 海报/回退图/分享图）
         ├── product-slub.jpg      # 竹节纱
         ├── product-colored.jpg   # 色纺纱
         ├── product-core.jpg      # 包芯纱
         ├── product-airjet.jpg    # 喷毛纱
         ├── product-fleck.jpg     # 彩点纱
         ├── product-fancy.jpg     # 花式纱
+        ├── 3d/                   # 3D 纱筒照片贴图（每个系列 4 张：body / normal / cap / cap-normal）
         ├── about-factory.jpg     # 仓储/工厂实力
         ├── about-lab.jpg         # 质检实验室
         └── cursor-yarn.svg       # 产品 3D 区自定义鼠标光标（小纱线团图标）
@@ -96,8 +97,10 @@ yunsha-textile/
 - 交互：鼠标/触屏按住拖动即可 360° 旋转视角（带松手惯性，约 1.6 秒后缓慢自动旋转）；双击或按 `Home` 复位；键盘聚焦后可用方向键旋转；拖动结束会拦截紧随其后的点击，避免误跳转产品页；未拖动时单击展示区进入对应产品详情页。
 - 性能：进入视口附近才初始化，真正可见才渲染；不可见时不占帧；WebGL 不可用或上下文丢失时自动回退到静态海报图（`.is-fallback`）；`prefers-reduced-motion` 下关闭自动旋转。
 - 自定义光标：`.yarn3d`、`.product-media`、`.pd-media`、`.split-media--viewer` 使用 `assets/img/cursor-yarn.svg`（小纱线团图标），拖动时变为 `grabbing`。
-- 真实感渲染：圆台形纱线筒采用带圆角肩部的 Lathe 几何体 + 纸管（外壁、内壁、管口纸边）+ 密集螺旋缠绕纹理；筒身贴图由「颜色贴图 + 高度图实时计算的法线贴图」组成，配合影棚环境光、左上主光 / 冷补光 / 轮廓光与柔和地面阴影，呈现接近实拍的缠绕纱线质感；竹节纱另有几何粗节，彩点纱、花式纱带立体彩点 / 圈圈 / 毛粒。
-- 纱线外观（颜色、毛羽、竹节、彩点、圈圈等）全部由 Canvas 程序化生成，**不依赖外部图片或模型**；如需调整某系列的配色/质感，改 `yarn3d.js` 顶部的 `KINDS` 配置即可（`seed` 控制随机纹理的稳定复现）。
+- 真实照片贴图：每个系列有一张统一棚拍风格的单筒大图（`assets/img/product-*.jpg`，同时也是海报/回退图与分享图），由 `build/photo3d.py` 展开成 360° 筒身贴图并自动生成法线贴图、顶盖贴图，存放在 `assets/img/3d/{kind}-body.jpg`、`{kind}-normal.jpg`、`{kind}-cap.jpg`、`{kind}-cap-normal.jpg`。`yarn3d.js` 优先加载这些照片贴图，加载失败时才回退到 Canvas 程序化纹理（`KINDS` 配置里的配色只影响回退效果与 3D 彩点/圈圈配色）。
+- 默认视角（`DEFAULT_SPIN = 0`）正对照片正面，看起来就是一张实物单筒照片；拖动旋转后四个方向都是同一批真实纱线纹理环绕而成。
+- 想换成自己拍的实物照：按「单筒、居中、占画面约 78% 高、米白纯色背景、平视略俯视、正方形 ≥ 1500px」拍 7 张，命名为 `p3d-{kind}.png` 放进 `gen-img/photo3d/`，在 `build/photo3d.py` 顶部 `GEO` 里按新图量一下中心 x、上下边界与半径（单位 px），运行 `python build/photo3d.py` 即可自动重做全部贴图与海报图。
+- 性能：照片贴图加载完成前一直显示海报图，不会闪出无纹理的纱筒；进入视口附近才初始化，真正可见才渲染；WebGL 不可用或上下文丢失时自动回退到静态海报图（`.is-fallback`）；`prefers-reduced-motion` 下关闭自动旋转。
 
 ### SEO 结构说明
 
@@ -166,11 +169,11 @@ git push -u origin main
 
 | 内容 | 位置 | 说明 |
 | --- | --- | --- |
-| 示例经营数据：20 年+、100,000 锭、35,000 吨、30 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html`、`en/index.html`、`en/about.html`、`en/contact.html` | 按公司真实规模修改，或删除对应数字块 |
+| 示例经营数据：20 年+、100,000 锭、35,000 吨、10 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html`、`en/index.html`、`en/about.html`、`en/contact.html` | 按公司真实规模修改，或删除对应数字块（「10 个+ 出口国家与地区」已按需求改好） |
 | 发展历程（2005 / 2012 / 2018 / 2022 / 2025） | `about.html` | 改为真实年份与事件 |
 | 检测与认证说明 | `about.html`「合作保障」区的说明文字 | 当前**未展示任何认证证书**；如后续取得 ISO 9001、OEKO-TEX、GRS、GOTS、BSCI 等证书，可在确认有效后补充到关于页，并同步更新首页优势条 |
 | 产品规格（支数、配比、包装、起订量、交期） | `products.html`、`products/*.html`、`guides/*.html`、`contact.html` FAQ、`en/*.html` | 按实际供货能力逐项核对，特别是各产品页规格表、MOQ（如 3 吨起订）、交期（如 15–30 天）与指南中的参数建议 |
-| 3D 纱筒外观 | `js/yarn3d.js` 顶部 `KINDS` 配置 | 当前纱线颜色与质感为程序化示意效果，可按真实产品调整；海报图在 `assets/img/product-*.jpg` |
+| 3D 纱筒照片与贴图 | `assets/img/product-*.jpg`、`assets/img/3d/*.jpg` | 当前为统一棚拍风的写实单筒照片（AI 生成的示意产品照，非本公司实物拍摄）；建议换成自己拍的 7 张单筒实物照，处理方式见「3D 纱筒展示说明」 |
 | 邮箱 `qiux3946@gmail.com` | 所有 html 文件 + `js/main.js` 顶部 `CONFIG.email` | 已全站统一为谷歌邮箱，如需更换请全局搜索替换 |
 | 地址「广东省深圳市」 | 各页页脚 + `contact.html` + `en/contact.html` | 补充详细办公/仓库地址 |
 | 域名 `https://www.xyhyarn.com` | `robots.txt`、`sitemap.xml`、各页 `canonical` / `hreflang` / `og:url` / `og:image` / JSON-LD | 已按 `www.xyhyarn.com` 写好；如更换域名需全局替换 |

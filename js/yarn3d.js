@@ -13,6 +13,12 @@
   var THREE = window.THREE;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  // 真实照片贴图目录（相对本脚本解析，根目录与 /en/ 子目录都适用）
+  var ASSET_BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    if (s && s.indexOf('js/yarn3d.js') !== -1) return s.replace(/js\/yarn3d\.js.*$/, 'assets/img/3d/');
+    return 'assets/img/3d/';
+  })();
 
   /* ---------- 几何尺寸（纱线筒） ---------- */
   var TOP_R = 0.5;
@@ -833,7 +839,8 @@
 
   function makeYarnMat(maps, cfg) {
     var mat = new THREE.MeshPhysicalMaterial({
-      map: maps.map, normalMap: maps.normalMap,
+      color: maps ? 0xffffff : new THREE.Color(cfg.base),
+      map: maps ? maps.map : null, normalMap: maps ? maps.normalMap : null,
       normalScale: new THREE.Vector2(cfg.normalScale || 1, cfg.normalScale || 1),
       roughness: cfg.rough, metalness: 0, envMapIntensity: 0.4
     });
@@ -844,26 +851,102 @@
     return mat;
   }
 
+  /* ---------- 真实照片贴图（assets/img/3d/{kind}-body|normal|cap|cap-normal.jpg） ---------- */
+  function prepPhotoTexture(tex, srgb, wrapS) {
+    if (srgb) tex.encoding = THREE.sRGBEncoding;
+    tex.wrapS = wrapS ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function applyProcedural(A, cfg) {
+    prepCfg(cfg);
+    var bodyMaps = makeBodyMaps(cfg);
+    var capMaps = makeCapMaps(cfg);
+    A.yarnMat.map = bodyMaps.map;
+    A.yarnMat.normalMap = bodyMaps.normalMap;
+    A.yarnMat.normalScale.set(cfg.normalScale || 1, cfg.normalScale || 1);
+    A.yarnMat.color.set(0xffffff);
+    A.yarnMat.needsUpdate = true;
+    A.capMat.map = capMaps.map;
+    A.capMat.normalMap = capMaps.normalMap;
+    A.capMat.normalScale.set((cfg.normalScale || 1) * 0.85, (cfg.normalScale || 1) * 0.85);
+    A.capMat.color.set(0xffffff);
+    A.capMat.needsUpdate = true;
+  }
+
+  function loadPhotoMaps(kind, A, cfg) {
+    var base = ASSET_BASE + kind;
+    var loader = new THREE.TextureLoader();
+    var got = { body: null, normal: null, cap: null, capNormal: null };
+    var pending = 4, failed = false;
+    function finish() {
+      if (failed) {
+        applyProcedural(A, cfg);
+      } else {
+        A.yarnMat.map = got.body;
+        A.yarnMat.normalMap = got.normal;
+        A.yarnMat.normalScale.set(0.95, 0.95);
+        A.yarnMat.color.set(0xffffff);
+        A.yarnMat.needsUpdate = true;
+        A.capMat.map = got.cap;
+        A.capMat.normalMap = got.capNormal;
+        A.capMat.normalScale.set(0.8, 0.8);
+        A.capMat.color.set(0xffffff);
+        A.capMat.needsUpdate = true;
+      }
+      A.texReady = true;
+      markKindDirty(kind);
+    }
+    function done() {
+      pending -= 1;
+      if (pending <= 0) finish();
+    }
+    function load(name, srgb, wrapS, key) {
+      loader.load(base + '-' + name + '.jpg', function (t) {
+        got[key] = prepPhotoTexture(t, srgb, wrapS);
+        done();
+      }, undefined, function () {
+        failed = true;
+        done();
+      });
+    }
+    load('body', true, true, 'body');
+    load('normal', false, true, 'normal');
+    load('cap', true, false, 'cap');
+    load('cap-normal', false, false, 'capNormal');
+  }
+
+  function markKindDirty(kind) {
+    for (var i = 0; i < viewers.length; i++) {
+      if (viewers[i].kind === kind) {
+        viewers[i].dirty = true;
+        viewers[i].lastInteract = performance.now() - 2000;
+      }
+    }
+    ensureLoop();
+  }
+
   function getAssets(kind, cfg) {
     if (ASSETS[kind]) return ASSETS[kind];
     prepCfg(cfg);
     var S = getShared();
-    var A = { shared: S };
-    var bodyMaps = makeBodyMaps(cfg);
-    var capMaps = makeCapMaps(cfg);
+    var A = { shared: S, texReady: false };
 
     A.bodyGeo = buildYarnGeometry(cfg);
     A.topGeo = new THREE.RingGeometry(TUBE_R + 0.002, TOP_R - CORNER_T + 0.008, 96, 1);
     A.botGeo = new THREE.RingGeometry(TUBE_R + 0.002, BOT_R - CORNER_B + 0.008, 96, 1);
-    A.yarnMat = makeYarnMat(bodyMaps, cfg);
-    A.capMat = makeYarnMat(capMaps, cfg);
-    A.capMat.normalScale.set((cfg.normalScale || 1) * 0.85, (cfg.normalScale || 1) * 0.85);
+    A.yarnMat = makeYarnMat(null, cfg);
+    A.capMat = makeYarnMat(null, cfg);
 
     A.neps = cfg.nep3d ? buildNeps(cfg) : null;
     A.loops = cfg.loop3d ? buildLoops(cfg) : null;
     A.bobbles = cfg.bobble3d ? buildBobbles(cfg) : null;
 
     ASSETS[kind] = A;
+    loadPhotoMaps(kind, A, cfg);
     return A;
   }
 
@@ -948,6 +1031,11 @@
       }
 
       if (v.dirty) {
+        // 贴图（真实照片或回退的程序化贴图）就绪前保持海报图，避免闪出无纹理的纱筒
+        if (!v.assets.texReady) {
+          anyActive = true;
+          continue;
+        }
         if (v.auto && !v.dragging && now - v.lastRender < 30) {
           // 自动旋转时限帧到约 30fps，降低 GPU 占用
           anyActive = true;
@@ -991,8 +1079,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(27, 1, 0.1, 100);
-    camera.position.set(0, 0.86, 6.62);
-    camera.lookAt(0, -0.08, 0);
+    camera.position.set(0, 1.72, 6.35);
+    camera.lookAt(0, 0.02, 0);
     scene.environment = getShared().env;
 
     // 影棚布光：左上暖主光 + 右侧冷补光 + 后侧轮廓光 + 顶部柔光
@@ -1010,16 +1098,17 @@
     top.position.set(0.2, 5.2, 1.2);
     scene.add(top);
 
+    var assets = getAssets(kind, cfg);
     var tiltGroup = new THREE.Group();
     var spinGroup = new THREE.Group();
     tiltGroup.add(spinGroup);
     spinGroup.add(buildYarn(kind, cfg));
     scene.add(tiltGroup);
 
-    var DEFAULT_SPIN = -0.55;
+    var DEFAULT_SPIN = 0.0;
     var DEFAULT_TILT = 0.1;
     var v = {
-      el: el, renderer: renderer, scene: scene, camera: camera,
+      el: el, renderer: renderer, scene: scene, camera: camera, kind: kind, assets: assets,
       tiltGroup: tiltGroup, spinGroup: spinGroup,
       spin: DEFAULT_SPIN, tilt: DEFAULT_TILT, vx: 0, vy: 0,
       dragging: false, moved: false, suppressClick: false,
