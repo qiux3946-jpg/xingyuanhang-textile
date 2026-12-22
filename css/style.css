@@ -24,7 +24,12 @@
   --wx: #07c160;
   --line: rgba(24, 34, 46, 0.12);
   --radius: 6px;
+  --radius-lg: 14px;
   --shadow: 0 24px 56px -24px rgba(23, 50, 79, 0.3);
+  --shadow-sm: 0 12px 30px -18px rgba(23, 50, 79, 0.35);
+  --shadow-lg: 0 36px 72px -32px rgba(15, 34, 56, 0.45);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wx-dark: #06a854;
   --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: Georgia, "Times New Roman", "Songti SC", serif;
   --nav-h: 76px;
@@ -295,8 +300,8 @@ button { font: inherit; cursor: pointer; color: inherit; }
 }
 .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
 .product-media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-2); }
-.product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1); }
-.product-card:hover .product-media img { transform: scale(1.05); }
+.product-media > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.product-card:hover .product-media > img { transform: scale(1.05); }
 .product-index {
   position: absolute; top: 16px; left: 16px;
   font-family: var(--font-serif); font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
@@ -348,7 +353,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
 .split + .split { margin-top: 96px; }
 .split-media { position: relative; }
-.split-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.split-media > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .split-media::before {
   content: ""; position: absolute; inset: 18px -18px -18px 18px;
   border: 1px solid rgba(200, 105, 43, 0.55); border-radius: var(--radius); z-index: -1;
@@ -426,7 +431,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .product-detail.reverse .pd-media { order: 2; }
 .product-detail[hidden] { display: none; }
 .pd-media { position: relative; }
-.pd-media img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); }
+.pd-media > img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); }
 .pd-no {
   position: absolute; top: 18px; left: 18px;
   font-family: var(--font-serif); font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
@@ -921,4 +926,197 @@ html.js .reveal.d3 { transition-delay: 0.24s; }
 
   /* 移动端菜单里的语言切换 */
   .nav-links a.lang-link { margin: 10px 0 0; align-self: flex-start; padding: 8px 16px; border-radius: 999px; }
+}
+
+/* =========================================================
+   14. 视觉升级：3D 纱筒查看器 / 微信按钮 / 公司特色 / 纱线光标
+   ========================================================= */
+
+/* ---- 14.1 基础质感微调 ---- */
+.btn { border-radius: 6px; transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+.btn:active { transform: translateY(1px); }
+.btn-wx { background: var(--wx); color: #fff; }
+.btn-wx:hover { background: var(--wx-dark); transform: translateY(-1px); box-shadow: 0 12px 26px -12px rgba(7, 193, 96, 0.62); }
+.btn-wx svg, .btn-wa svg { flex: none; }
+.btn-feature-primary { background: #fff; color: #0a7a43; font-weight: 700; box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.38); }
+.btn-feature-primary:hover { background: #f2fff8; transform: translateY(-1px); box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.42); }
+.btn-feature-ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+.btn-feature-ghost:hover { background: rgba(255, 255, 255, 0.22); border-color: #fff; }
+
+.hero-inner { padding-top: 116px; }
+.hero-pills { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 15px 6px 7px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.hero-pill-ico {
+  width: 25px; height: 25px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+.hero-pill-ico svg { width: 13px; height: 13px; }
+
+.cert-strip { background: linear-gradient(180deg, #fff 0%, #fdfbf7 100%); }
+.cert-list { gap: 12px 28px; }
+.cert-item svg { color: var(--accent); }
+
+/* ---- 14.2 3D 纱筒查看器 ---- */
+.yarn3d {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+  border-radius: var(--radius);
+  background: radial-gradient(120% 90% at 50% 16%, #ffffff 0%, #f7f1e7 46%, #e8dfcf 100%);
+  box-shadow: inset 0 0 0 1px rgba(23, 50, 79, 0.08), inset 0 -34px 54px -32px rgba(23, 50, 79, 0.2);
+  -webkit-user-select: none; user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.yarn3d:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.yarn3d-canvas {
+  position: absolute; inset: 0; display: block;
+  width: 100% !important; height: 100% !important;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.yarn3d.is-ready .yarn3d-canvas { opacity: 1; }
+.yarn3d-poster {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+.yarn3d.is-ready .yarn3d-poster { opacity: 0; }
+.yarn3d.is-fallback .yarn3d-poster { opacity: 1; }
+.yarn3d.is-fallback .yarn3d-badge { display: none; }
+
+.yarn3d-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px 4px 8px; border-radius: 999px;
+  font-family: var(--font-serif); font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  color: #fff; background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: 0 8px 16px -8px rgba(200, 105, 43, 0.75);
+  pointer-events: none;
+}
+.yarn3d-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0.9; }
+.yarn3d-hint {
+  position: absolute; left: 50%; bottom: 14px; z-index: 2;
+  transform: translate(-50%, 8px);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px 6px 11px; border-radius: 999px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--indigo);
+  background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(23, 50, 79, 0.08);
+  box-shadow: 0 12px 24px -16px rgba(15, 34, 56, 0.5);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.yarn3d-hint svg { width: 14px; height: 14px; color: var(--accent); flex: none; }
+.yarn3d:hover .yarn3d-hint,
+.yarn3d:focus-visible .yarn3d-hint { opacity: 1; transform: translate(-50%, 0); }
+.yarn3d.is-dragging .yarn3d-hint { opacity: 0; }
+.yarn3d.is-dragging .yarn3d-badge { opacity: 0.55; }
+
+/* 纱线小图标光标：产品图与 3D 纱筒 */
+.yarn3d,
+.product-media,
+.pd-media,
+.split-media--viewer { cursor: url("../assets/img/cursor-yarn.svg") 10 10, grab; }
+.product-media { cursor: url("../assets/img/cursor-yarn.svg") 10 10, pointer; }
+.yarn3d.is-dragging { cursor: grabbing; }
+
+/* 卡片内的 3D 展示区铺满产品图容器 */
+.product-media > .yarn3d {
+  position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0;
+  box-shadow: none;
+  background: radial-gradient(120% 90% at 50% 16%, #ffffff 0%, #f7f1e7 46%, #e8dfcf 100%);
+}
+.product-media .product-index { left: auto; right: 14px; }
+.product-card { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s; }
+.product-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); border-color: rgba(200, 105, 43, 0.25); }
+.product-body h3 a { color: inherit; transition: color 0.2s; }
+.product-body h3 a:hover { color: var(--accent); }
+
+.pd-media .pd-no { left: auto; right: 16px; }
+.pd-media .yarn3d,
+.split-media--viewer .yarn3d {
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 34px 68px -36px rgba(15, 34, 56, 0.5), inset 0 0 0 1px rgba(23, 50, 79, 0.08);
+}
+.split-media--viewer::before { inset: 20px -20px -20px 20px; }
+
+/* ---- 14.3 微信 / WhatsApp 主联系卡片 ---- */
+.contact-grid--feature { grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px; }
+.contact-grid--minor { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.contact-card--feature {
+  position: relative; overflow: hidden; border: 0; min-height: 292px;
+  padding: 34px 32px 32px; color: #fff;
+}
+.contact-card--feature::after {
+  content: ""; position: absolute; right: -74px; top: -74px; width: 230px; height: 230px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 0 36px rgba(255, 255, 255, 0.06), 0 0 0 74px rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+}
+.contact-card--feature.wx { background: linear-gradient(135deg, #10cd6f 0%, #07ac57 56%, #058c46 100%); }
+.contact-card--feature.wa { background: linear-gradient(135deg, #33de7b 0%, #1fbf64 46%, #0e8f6d 100%); }
+.contact-card.contact-card--feature:hover {
+  transform: translateY(-4px); border-color: transparent;
+  box-shadow: 0 32px 62px -28px rgba(7, 140, 80, 0.6);
+}
+.contact-card--feature .contact-icon {
+  position: relative; z-index: 1;
+  width: 62px; height: 62px; border-radius: 16px; margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.contact-card--feature .contact-icon svg { width: 34px; height: 34px; }
+.contact-card--feature .label,
+.contact-card--feature .value,
+.contact-card--feature .hint,
+.contact-card--feature .actions { position: relative; z-index: 1; }
+.contact-card--feature .label { color: rgba(255, 255, 255, 0.84); font-size: 12.5px; letter-spacing: 0.12em; }
+.contact-card--feature .value {
+  margin-top: 8px; color: #fff; font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: 0.02em;
+}
+.contact-card--feature .hint { margin-top: 10px; color: rgba(255, 255, 255, 0.9); font-size: 14px; line-height: 1.8; }
+.contact-card--feature .actions { margin-top: 22px; gap: 10px; }
+.contact-card .value--sm { font-size: 17px; word-break: break-all; }
+
+/* ---- 14.4 公司特色 / 合作保障 ---- */
+.features-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.features-grid--3 .feature { padding: 32px 28px 30px; }
+.strength-actions { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.assurance-note {
+  margin-top: 36px; padding: 18px 22px; border-radius: var(--radius);
+  background: var(--paper); border: 1px dashed rgba(23, 50, 79, 0.24);
+  font-size: 14px; line-height: 1.85; color: var(--ink-2);
+}
+.assurance-note strong { color: var(--indigo); }
+
+/* 特性卡片图标底色微调 */
+.feature-icon { background: linear-gradient(135deg, #fbeedd, #f6e2cd); }
+
+/* ---- 14.5 响应式补充 ---- */
+@media (max-width: 1080px) {
+  .contact-grid--minor { grid-template-columns: repeat(2, 1fr); }
+  .features-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .contact-grid--feature { grid-template-columns: 1fr; }
+  .contact-card--feature { min-height: 0; }
+}
+@media (max-width: 720px) {
+  .contact-grid--minor { grid-template-columns: 1fr; }
+  .features-grid--3 { grid-template-columns: 1fr; }
+  .hero-pills { gap: 8px; margin-top: 20px; }
+  .hero-pill { font-size: 12.5px; padding: 5px 12px 5px 6px; }
+  .contact-card--feature { padding: 26px 22px 24px; }
+  .contact-card--feature .actions .btn { flex: 1 1 100%; }
+  .split-media--viewer::before { inset: 14px -10px -14px 14px; }
+  .strength-actions .btn { flex: 1 1 100%; }
+}
+@media (hover: none) {
+  .yarn3d-hint { opacity: 1; transform: translate(-50%, 0); }
+  .yarn3d.is-dragging .yarn3d-hint { opacity: 0; }
 }

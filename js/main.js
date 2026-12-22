@@ -14,7 +14,7 @@
   var CONFIG = {
     wechat: '18837628378',
     whatsapp: '8618837628378',          // 国际格式，不带 + 号和空格
-    email: 'sales@xingyuanhang.com'
+    email: 'qiux3946@gmail.com'
   };
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
@@ -114,6 +114,14 @@
     var text = btn.getAttribute('data-copy') || btn.getAttribute('data-copy-text') || '';
     if (!text) return;
     copyText(text, btn.getAttribute('data-copy-msg') || (IS_EN ? 'Copied to clipboard' : '已复制到剪贴板'));
+  });
+
+  /* ---------- 产品卡片 3D 展示区：点击（非拖动）进入产品详情 ---------- */
+  document.addEventListener('click', function (e) {
+    var media = e.target.closest ? e.target.closest('[data-href]') : null;
+    if (!media) return;
+    if (e.target.closest('a, button')) return;
+    window.location.href = media.getAttribute('data-href');
   });
 
   /* ---------- 导航滚动状态 + 回到顶部按钮 ---------- */
