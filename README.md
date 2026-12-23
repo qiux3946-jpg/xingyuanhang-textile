@@ -185,7 +185,7 @@ git push -u origin main
 | 产品照片（2D 悬停放大） | `assets/img/product-*.jpg` | 当前为统一棚拍风的写实单筒照片（AI 生成的示意产品照，非本公司实物拍摄）；建议换成自己拍的 7 张单筒实物照，处理方式见「产品图展示说明」 |
 | 邮箱 `qiux3946@gmail.com` | 所有 html 文件 + `js/main.js` 顶部 `CONFIG.email` | 已全站统一为谷歌邮箱，如需更换请全局搜索替换 |
 | 公司 Logo | `assets/img/logo.png`（以及 `favicon.png`、`apple-touch-icon.png`） | 已用提供的公司 Logo 生成；导航、页脚、404、站点图标、JSON-LD `logo` 与文章发布者 Logo 均已同步 |
-| 地址：公司 `广东省深圳市`（运营中心）、工厂 `广东省中山市工业大街6号` | 各页页脚 + `about.html` 双基地卡 + `contact.html#locations` + 英文对应页面 + `Organization` JSON-LD | 工厂地址已上线（含一键复制与 WhatsApp 预约参观）；**深圳详细办公地址**尚未提供，联系页深圳卡片目前显示「广东省深圳市」+「咨询详细地址」按钮（点开微信弹层）。补充后可在 `build/common.py` 增加 `HQ_ADDR_ZH/EN` 常量并写入 `build/zh_pages.py` / `build/en_pages.py` 的地址面板，再重新生成 |
+| 地址：公司 `深圳市龙岗区龙城街道黄阁坑社区沙田围三街20号颐安智富大厦L303`（运营中心）、工厂 `广东省中山市工业大街6号` | 各页页脚 + `about.html` 双基地卡 + `contact.html#locations` + 英文对应页面 + `Organization` JSON-LD | 两个地址均已上线，均含一键复制；公司卡与工厂卡分别有 WhatsApp「预约到访」/「预约参观」。修改地址：改 `build/common.py` 的 `HQ_ADDR_ZH` / `HQ_ADDR_EN`（完整地址）与 `HQ_STREET_ZH` / `HQ_STREET_EN`（JSON-LD 街道字段）及 `FACTORY_*` 常量，再重新生成中英文页面 |
 | 首屏实景图 `assets/img/hero-workshop.jpg` | 首页与英文首页 Hero、`og-cover.jpg` | 当前为 Pexels 可商用示意图（非本公司车间实拍）；建议换成自己车间的横图，替换方法见「品牌素材与首屏实景」 |
 | 域名 `https://xyhyarn.com` | `build/common.py` 的 `SITE`、`robots.txt`、`sitemap.xml`、各页 `canonical` / `hreflang` / `og:url` / `og:image` / JSON-LD | 已统一为根域 `https://xyhyarn.com`（与 `CNAME` 一致，`www` 301 到根域）；如更换域名，改 `build/common.py` 的 `SITE`、`build/validate.py` 的 `SITE`、`robots.txt`，再把生成器全部跑一遍 |
 | 图片 | `assets/img/` | 建议替换为真实工厂/产品照片（保持文件名不变即可，或同步改 html 引用） |
