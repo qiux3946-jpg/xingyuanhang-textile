@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.xyhyarn.com/sitemap.xml
+Sitemap: https://xyhyarn.com/sitemap.xml

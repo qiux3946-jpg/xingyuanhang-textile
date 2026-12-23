@@ -929,7 +929,7 @@ html.js .reveal.d3 { transition-delay: 0.24s; }
 }
 
 /* =========================================================
-   14. 视觉升级：3D 纱筒查看器 / 微信按钮 / 公司特色 / 纱线光标
+   14. 视觉升级：产品图悬停放大 / 微信按钮 / 公司特色 / 纱线光标
    ========================================================= */
 
 /* ---- 14.1 基础质感微调 ---- */
@@ -963,70 +963,32 @@ html.js .reveal.d3 { transition-delay: 0.24s; }
 .cert-list { gap: 12px 28px; }
 .cert-item svg { color: var(--accent); }
 
-/* ---- 14.2 3D 纱筒查看器 ---- */
-.yarn3d {
+/* ---- 14.2 产品 2D 图（悬停放大） ---- */
+.product-zoom {
   position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
   border-radius: var(--radius);
   background: radial-gradient(120% 90% at 50% 16%, #ffffff 0%, #f7f1e7 46%, #e8dfcf 100%);
   box-shadow: inset 0 0 0 1px rgba(23, 50, 79, 0.08), inset 0 -34px 54px -32px rgba(23, 50, 79, 0.2);
-  -webkit-user-select: none; user-select: none;
-  touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
   isolation: isolate;
 }
-.yarn3d:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.yarn3d-canvas {
-  position: absolute; inset: 0; display: block;
-  width: 100% !important; height: 100% !important;
-  opacity: 0; transition: opacity 0.5s ease;
+.product-zoom-img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1); transform-origin: 50% 50%;
+  transition: transform 0.75s cubic-bezier(0.2, 0.6, 0.2, 1);
+  will-change: transform;
 }
-.yarn3d.is-ready .yarn3d-canvas { opacity: 1; }
-.yarn3d-poster {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transition: opacity 0.5s ease;
+@media (hover: hover) {
+  .product-zoom:hover .product-zoom-img { transform: scale(1.09); }
 }
-.yarn3d.is-ready .yarn3d-poster { opacity: 0; }
-.yarn3d.is-fallback .yarn3d-poster { opacity: 1; }
-.yarn3d.is-fallback .yarn3d-badge { display: none; }
 
-.yarn3d-badge {
-  position: absolute; top: 14px; left: 14px; z-index: 2;
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px 4px 8px; border-radius: 999px;
-  font-family: var(--font-serif); font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-  color: #fff; background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  box-shadow: 0 8px 16px -8px rgba(200, 105, 43, 0.75);
-  pointer-events: none;
-}
-.yarn3d-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0.9; }
-.yarn3d-hint {
-  position: absolute; left: 50%; bottom: 14px; z-index: 2;
-  transform: translate(-50%, 8px);
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 14px 6px 11px; border-radius: 999px; white-space: nowrap;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--indigo);
-  background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(23, 50, 79, 0.08);
-  box-shadow: 0 12px 24px -16px rgba(15, 34, 56, 0.5);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.yarn3d-hint svg { width: 14px; height: 14px; color: var(--accent); flex: none; }
-.yarn3d:hover .yarn3d-hint,
-.yarn3d:focus-visible .yarn3d-hint { opacity: 1; transform: translate(-50%, 0); }
-.yarn3d.is-dragging .yarn3d-hint { opacity: 0; }
-.yarn3d.is-dragging .yarn3d-badge { opacity: 0.55; }
-
-/* 纱线小图标光标：产品图与 3D 纱筒 */
-.yarn3d,
-.product-media,
+/* 纱线小图标光标：产品图与详情大图 */
+.product-zoom,
 .pd-media,
-.split-media--viewer { cursor: url("../assets/img/cursor-yarn.svg") 10 10, grab; }
+.split-media--viewer { cursor: url("../assets/img/cursor-yarn.svg") 10 10, zoom-in; }
 .product-media { cursor: url("../assets/img/cursor-yarn.svg") 10 10, pointer; }
-.yarn3d.is-dragging { cursor: grabbing; }
 
-/* 卡片内的 3D 展示区铺满产品图容器 */
-.product-media > .yarn3d {
+/* 卡片内的 2D 产品图铺满容器 */
+.product-media > .product-zoom {
   position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0;
   box-shadow: none;
   background: radial-gradient(120% 90% at 50% 16%, #ffffff 0%, #f7f1e7 46%, #e8dfcf 100%);
@@ -1038,8 +1000,8 @@ html.js .reveal.d3 { transition-delay: 0.24s; }
 .product-body h3 a:hover { color: var(--accent); }
 
 .pd-media .pd-no { left: auto; right: 16px; }
-.pd-media .yarn3d,
-.split-media--viewer .yarn3d {
+.pd-media .product-zoom,
+.split-media--viewer .product-zoom {
   aspect-ratio: 1 / 1;
   box-shadow: 0 34px 68px -36px rgba(15, 34, 56, 0.5), inset 0 0 0 1px rgba(23, 50, 79, 0.08);
 }
@@ -1117,8 +1079,7 @@ html.js .reveal.d3 { transition-delay: 0.24s; }
   .strength-actions .btn { flex: 1 1 100%; }
 }
 @media (hover: none) {
-  .yarn3d-hint { opacity: 1; transform: translate(-50%, 0); }
-  .yarn3d.is-dragging .yarn3d-hint { opacity: 0; }
+  .product-zoom:active .product-zoom-img { transform: scale(1.06); }
 }
 
 /* =========================================================
@@ -1139,23 +1100,23 @@ html.js .reveal.d3 { transition-delay: 0.24s; }
   background: linear-gradient(90deg, var(--accent) 0%, #e6b17a 32%, #3c6088 68%, #1b3552 100%);
 }
 
-/* 15.3 产品卡与 3D 展示位的细节 */
+/* 15.3 产品卡与展示位的细节 */
 .product-media::after {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(23, 50, 79, 0.05), inset 0 -40px 50px -36px rgba(120, 92, 58, 0.18);
 }
 .product-index { transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease); }
 .product-card:hover .product-index { background: var(--accent); color: #fff; transform: translateY(-1px); }
-.product-card:hover .yarn3d-badge { box-shadow: 0 10px 20px -8px rgba(200, 105, 43, 0.85); }
 .product-body h3 a { transition: color 0.25s; }
 
 /* 15.4 标题换行更均衡，卡片文案更自然 */
 .section-head h2, .split-content h2, .cta-band h2 { text-wrap: balance; }
 .feature h3, .guide-card h3, .app-card h3 { text-wrap: pretty; }
 
-/* 15.5 3D 提示胶囊在悬停时更有层次 */
-.yarn3d-hint { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background 0.3s; }
-.yarn3d:hover .yarn3d-hint { background: rgba(255, 255, 255, 0.96); }
+/* 15.5 产品图悬停放大：低动效偏好用户关闭过渡 */
+@media (prefers-reduced-motion: reduce) {
+  .product-zoom-img { transition: none; }
+}
 
 /* =========================================================
    16. 品牌焕新（2026-12）：公司 Logo / 三十年历程 / 双基地地址 / 首屏实景
