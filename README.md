@@ -179,7 +179,7 @@ git push -u origin main
 | 内容 | 位置 | 说明 |
 | --- | --- | --- |
 | 示例经营数据：20 年+、100,000 锭、**20,000 吨**、10 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html`、`en/index.html`、`en/about.html`、`en/contact.html` | 已按需求把产能改为 **20,000 吨**（中文首页首屏、首页工厂实力、关于页统计；英文首页首屏与关于页统计）；其余数字请按真实规模核对修改 |
-| 发展历程（1995–2026，13 个行业节点 + 6 个幸远航足迹） | `about.html#journey`（完整时间线）、首页 `#journey`（4 张年代卡）、`en/about.html` / `en/index.html` | 行业节点参考近 30 年中国纺织纱线行业公开资料整理；**幸远航足迹**（2005 团队起步、2012 成立公司、2018 品类完善、2022 品质升级、2025 出口 10+ 国家、2026 深圳+中山双基地/20,000 吨）为叙事示例，请按公司实际年份与事件调整。数据集中在 `build/common.py` 的 `JOURNEY`（中英双语），改完运行 `python build/zh_pages.py` 与 `python build/en_pages.py` |
+| 发展历程（1995–2026，13 个行业节点 + 6 个幸远航足迹） | `about.html#journey`（完整时间线）、首页 `#journey`（4 张年代卡）、`en/about.html` / `en/index.html` | 行业节点参考近 30 年中国纺织纱线行业公开资料整理；**幸远航足迹**（2005 团队起步、2018 品类完善、2022 品质升级、2025 出口 10+ 国家、2026 成立深圳幸远航贸易有限公司 + 深圳/中山双基地/20,000 吨）为叙事示例，请按公司实际年份与事件调整。数据集中在 `build/common.py` 的 `JOURNEY`（中英双语），改完运行 `python build/zh_pages.py` 与 `python build/en_pages.py` |
 | 检测与认证说明 | `about.html`「合作保障」区的说明文字 | 当前**未展示任何认证证书**；如后续取得 ISO 9001、OEKO-TEX、GRS、GOTS、BSCI 等证书，可在确认有效后补充到关于页，并同步更新首页优势条 |
 | 产品规格（支数、配比、包装、起订量、交期） | `products.html`、`products/*.html`、`guides/*.html`、`contact.html` FAQ、`en/*.html` | 按实际供货能力逐项核对，特别是各产品页规格表、MOQ（如 3 吨起订）、交期（如 15–30 天）与指南中的参数建议 |
 | 产品照片（2D 悬停放大） | `assets/img/product-*.jpg` | 当前为统一棚拍风的写实单筒照片（AI 生成的示意产品照，非本公司实物拍摄）；建议换成自己拍的 7 张单筒实物照，处理方式见「产品图展示说明」 |
