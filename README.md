@@ -34,10 +34,10 @@ GitHub Pages 只能托管静态文件。Next.js 类模板需要构建产物或 V
 
 ```
 yunsha-textile/
-├── index.html          # 首页（Hero、七大产品 3D 展示、优势、工厂实力、流程、应用、指南、CTA）
+├── index.html          # 首页（实景 Hero、七大产品 3D 展示、优势、30 年行业脉络、工厂实力、流程、应用、指南、CTA）
 ├── products.html       # 产品中心（8 个分类筛选 + 7 大系列规格表 + 定制流程）
-├── about.html          # 关于我们（公司简介、数据、发展历程、质检、合作保障、理念）
-├── contact.html        # 联系我们（微信/WhatsApp 主卡片、公司特色、次要联系方式、在线询盘、FAQ）
+├── about.html          # 关于我们（公司简介、数据、深圳/中山双基地、30 年发展历程时间线、质检、合作保障、理念）
+├── contact.html        # 联系我们（微信/WhatsApp 主卡片、公司特色、次要联系方式、深圳/中山地址面板、在线询盘、FAQ）
 ├── 404.html            # 自定义 404 页（唯一使用根路径 / 的页面）
 ├── .nojekyll           # 告诉 GitHub Pages 不要用 Jekyll 处理（隐藏文件）
 ├── robots.txt          # 搜索引擎抓取规则
@@ -68,9 +68,13 @@ yunsha-textile/
 │   ├── yarn3d.js       # 3D 纱筒展示器（three.js 场景、真实照片贴图 + 程序化回退、拖动/惯性/键盘/懒加载/降级）
 │   └── three.min.js    # three.js r128（本地内置，约 603KB，仅 3D 页面加载）
 └── assets/
-    ├── favicon.svg     # 站点图标 + 导航 Logo
-    └── img/            # 全部本地配图（已压缩，无外链）
-        ├── hero-factory.jpg      # 首屏大图
+    ├── favicon.png           # 站点图标（64×64，米色圆角底 + 公司 Logo）
+    ├── apple-touch-icon.png  # iOS 主屏图标（180×180）
+    └── img/                  # 全部本地配图（已压缩，无外链）
+        ├── logo.png          # 公司 Logo（512×512 透明底，导航/页脚/JSON-LD 使用）
+        ├── logo-192.png      # Logo 192×192（备用/分享）
+        ├── hero-workshop.jpg # 首屏实景大图（1920×1080，现代化纺纱车间）
+        ├── og-cover.jpg      # 全站默认社交分享封面（1200×630，由首屏图裁出）
         ├── product-blend.jpg     # 涤棉混纺纱（单筒实拍风照片：3D 海报/回退图/分享图）
         ├── product-slub.jpg      # 竹节纱
         ├── product-colored.jpg   # 色纺纱
@@ -101,6 +105,14 @@ yunsha-textile/
 - 默认视角（`DEFAULT_SPIN = 0`）正对照片正面，看起来就是一张实物单筒照片；拖动旋转后四个方向都是同一批真实纱线纹理环绕而成。
 - 想换成自己拍的实物照：按「单筒、居中、占画面约 78% 高、米白纯色背景、平视略俯视、正方形 ≥ 1500px」拍 7 张，命名为 `p3d-{kind}.png` 放进 `gen-img/photo3d/`，在 `build/photo3d.py` 顶部 `GEO` 里按新图量一下中心 x、上下边界与半径（单位 px），运行 `python build/photo3d.py` 即可自动重做全部贴图与海报图。
 - 性能：照片贴图加载完成前一直显示海报图，不会闪出无纹理的纱筒；进入视口附近才初始化，真正可见才渲染；WebGL 不可用或上下文丢失时自动回退到静态海报图（`.is-fallback`）；`prefers-reduced-motion` 下关闭自动旋转。
+
+### 品牌素材与首屏实景（如何替换）
+
+> 说明：`build/`（页面生成器）与 `gen-img/`（图片源文件）放在站点仓库的**上一级工作目录**，不随站点部署；站点仓库里只有生成好的 HTML、CSS、JS 与 `assets/` 成品图。下文命令均在工作目录（`yunsha-textile` 的上一级）执行。
+
+- **公司 Logo**：源文件为 `gen-img/logo/logo-src.png`（透明底 PNG）。运行 `python build/logo_assets.py` 会自动裁掉透明边、按 1.05 倍方形留白居中，生成 `assets/img/logo.png`(512)、`assets/img/logo-192.png`、`assets/favicon.png`(64) 与 `assets/apple-touch-icon.png`(180)。要换 Logo：把新文件覆盖到 `gen-img/logo/logo-src.png`，再运行该脚本并重新生成页面即可。
+- **首屏实景图**：源文件为 `gen-img/hero/hero-workshop-src.jpg`（Pexels 免费可商用照片 #8246483，摄影 Rajesh Verma，Pexels License，无需署名；**为示意实景，非本公司车间实拍**）。运行 `python build/hero_assets.py` 会裁成 16:9、调色（暖白平衡 + S 曲线 + 轻微暗角）并输出 `assets/img/hero-workshop.jpg`(1920×1080) 与 `assets/img/og-cover.jpg`(1200×630)。要换成自己车间的照片：用同名文件覆盖源图（建议横图 ≥ 2400px 宽），运行脚本后重新生成页面即可，页面引用路径不变。
+- **页面生成器**：`build/common.py`（页头/页脚/导航/SEO/JSON-LD、地址常量、`JOURNEY` 历程数据）、`build/zh_pages.py`（首页/关于/联系/404）、`build/zh_products.py`（产品中心 + 7 个产品页）、`build/zh_guides.py`（指南栏目）、`build/en_pages.py`（英文站 4 页）、`build/gen_sitemap.py`（站点地图）、`build/validate.py`（上线前自检）。改完 `build/*.py` 后按需运行对应脚本重新生成 HTML。
 
 ### SEO 结构说明
 
@@ -169,13 +181,15 @@ git push -u origin main
 
 | 内容 | 位置 | 说明 |
 | --- | --- | --- |
-| 示例经营数据：20 年+、100,000 锭、35,000 吨、10 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html`、`en/index.html`、`en/about.html`、`en/contact.html` | 按公司真实规模修改，或删除对应数字块（「10 个+ 出口国家与地区」已按需求改好） |
-| 发展历程（2005 / 2012 / 2018 / 2022 / 2025） | `about.html` | 改为真实年份与事件 |
+| 示例经营数据：20 年+、100,000 锭、**20,000 吨**、10 个+ 国家、12 小时回复 | `index.html`、`about.html`、`contact.html`、`en/index.html`、`en/about.html`、`en/contact.html` | 已按需求把产能改为 **20,000 吨**（中文首页首屏、首页工厂实力、关于页统计；英文首页首屏与关于页统计）；其余数字请按真实规模核对修改 |
+| 发展历程（1995–2026，13 个行业节点 + 6 个幸远航足迹） | `about.html#journey`（完整时间线）、首页 `#journey`（4 张年代卡）、`en/about.html` / `en/index.html` | 行业节点参考近 30 年中国纺织纱线行业公开资料整理；**幸远航足迹**（2005 团队起步、2012 成立公司、2018 品类完善、2022 品质升级、2025 出口 10+ 国家、2026 深圳+中山双基地/20,000 吨）为叙事示例，请按公司实际年份与事件调整。数据集中在 `build/common.py` 的 `JOURNEY`（中英双语），改完运行 `python build/zh_pages.py` 与 `python build/en_pages.py` |
 | 检测与认证说明 | `about.html`「合作保障」区的说明文字 | 当前**未展示任何认证证书**；如后续取得 ISO 9001、OEKO-TEX、GRS、GOTS、BSCI 等证书，可在确认有效后补充到关于页，并同步更新首页优势条 |
 | 产品规格（支数、配比、包装、起订量、交期） | `products.html`、`products/*.html`、`guides/*.html`、`contact.html` FAQ、`en/*.html` | 按实际供货能力逐项核对，特别是各产品页规格表、MOQ（如 3 吨起订）、交期（如 15–30 天）与指南中的参数建议 |
 | 3D 纱筒照片与贴图 | `assets/img/product-*.jpg`、`assets/img/3d/*.jpg` | 当前为统一棚拍风的写实单筒照片（AI 生成的示意产品照，非本公司实物拍摄）；建议换成自己拍的 7 张单筒实物照，处理方式见「3D 纱筒展示说明」 |
 | 邮箱 `qiux3946@gmail.com` | 所有 html 文件 + `js/main.js` 顶部 `CONFIG.email` | 已全站统一为谷歌邮箱，如需更换请全局搜索替换 |
-| 地址「广东省深圳市」 | 各页页脚 + `contact.html` + `en/contact.html` | 补充详细办公/仓库地址 |
+| 公司 Logo | `assets/img/logo.png`（以及 `favicon.png`、`apple-touch-icon.png`） | 已用提供的公司 Logo 生成；导航、页脚、404、站点图标、JSON-LD `logo` 与文章发布者 Logo 均已同步 |
+| 地址：公司 `广东省深圳市`（运营中心）、工厂 `广东省中山市工业大街6号` | 各页页脚 + `about.html` 双基地卡 + `contact.html#locations` + 英文对应页面 + `Organization` JSON-LD | 工厂地址已上线（含一键复制与 WhatsApp 预约参观）；**深圳详细办公地址**尚未提供，联系页深圳卡片目前显示「广东省深圳市」+「咨询详细地址」按钮（点开微信弹层）。补充后可在 `build/common.py` 增加 `HQ_ADDR_ZH/EN` 常量并写入 `build/zh_pages.py` / `build/en_pages.py` 的地址面板，再重新生成 |
+| 首屏实景图 `assets/img/hero-workshop.jpg` | 首页与英文首页 Hero、`og-cover.jpg` | 当前为 Pexels 可商用示意图（非本公司车间实拍）；建议换成自己车间的横图，替换方法见「品牌素材与首屏实景」 |
 | 域名 `https://www.xyhyarn.com` | `robots.txt`、`sitemap.xml`、各页 `canonical` / `hreflang` / `og:url` / `og:image` / JSON-LD | 已按 `www.xyhyarn.com` 写好；如更换域名需全局替换 |
 | 图片 | `assets/img/` | 建议替换为真实工厂/产品照片（保持文件名不变即可，或同步改 html 引用） |
 
@@ -197,6 +211,8 @@ git push -u origin main
 9. **3D 不显示或卡顿**：极老旧设备/关闭硬件加速的浏览器可能无法创建 WebGL 上下文，此时会自动显示静态海报图（控制台无报错）；`js/three.min.js` 仅在产品展示相关页面按需加载，首屏海报图用 `preload` 预加载，不影响首屏文字加载。
 10. **替换图片的体积**：建议产品图压到 300KB 以内（1:1，900×900 左右），横图 16:9 左右，避免手机加载慢。
 11. **备案**：GitHub Pages 托管无需备案；一旦使用国内服务器或国内 CDN 节点，需要完成 ICP 备案。
+12. **换 Logo / 换首屏图后页面没变**：只替换 `assets/` 里的成品图可以立即生效；若替换的是 `gen-img/` 下的源图，需要运行对应脚本（`python build/logo_assets.py` / `python build/hero_assets.py`）重新产出成品图；由于文件名未变，浏览器缓存可能仍显示旧图，`Ctrl + F5` 强刷即可。
+13. **改了 `build/*.py` 却只在本地看到部分页面变化**：生成器按文件分工，改 `common.py`（页头/页脚/数据）后需要把 `zh_pages.py`、`zh_products.py`、`zh_guides.py`、`en_pages.py`、`gen_sitemap.py` 全部跑一遍，最后运行 `python build/validate.py` 确认 `errors: 0`。
 
 ---
 
